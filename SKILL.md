@@ -382,6 +382,12 @@ reflects the full PRD scope. Status is set based on scan result.
 
 ### 5b. Create Stories with status and ordering
 
+**Full-stack detection (run once before creating any stories):**
+Check whether the PRD specifies both a backend and a frontend tech stack (e.g. Rails API +
+React, Express + Next.js, Django + Vue). If yes, set `FULLSTACK=true`. All feature stories
+in a fullstack project must include separate Backend and Frontend acceptance criteria. Pure
+infrastructure tickets (auth config, DB migrations, CI) are exempt — mark them `BACKEND_ONLY`.
+
 For each story, embed the full context block into the Jira description:
 
 ```
@@ -390,6 +396,20 @@ As a [role], I want to [action] so that [outcome].
 
 ---
 Acceptance Criteria:
+
+[If FULLSTACK=true and not BACKEND_ONLY:]
+**Backend:**
+☐ API endpoint implemented and returns the correct response shape
+☐ Auth and role scoping enforced at the controller level
+☐ Request spec covers happy path, auth failure, and edge cases
+
+**Frontend:**
+☐ Page or component renders the feature using real API data (no mocks in production code)
+☐ Mobile-responsive layout
+☐ Role-appropriate access enforced in the UI (hide/disable for unauthorized roles)
+☐ Frontend spec or integration test covers the component
+
+[If not FULLSTACK or BACKEND_ONLY:]
 ☐ Criterion 1
 ☐ Criterion 2
 
